@@ -1,0 +1,221 @@
+import { Bill, Vote, Comment, Draft } from '../types';
+
+export const BILLS: Bill[] = [
+  {
+    id: 'PL-001',
+    title: 'Ley de Modernización del Transporte Público y Movilidad Sostenible',
+    shortTitle: 'Ley de Transporte',
+    summary: 'Propone la creación de un sistema integrado de transporte eléctrico en Lima y Callao, y subsidios para renovación de flota.',
+    date: '2025-01-10',
+    status: 'En Debate',
+    metrics: {
+      totalVotes: 1240,
+      approvalRate: 65,
+      disapprovalRate: 30,
+      influenceScore: 85,
+    },
+  },
+  {
+    id: 'PL-002',
+    title: 'Ley de Fortalecimiento de la Seguridad Ciudadana mediante IA',
+    shortTitle: 'Ley Seguridad IA',
+    summary: 'Autoriza el uso de reconocimiento facial y predictivo en zonas de alta criminalidad por la PNP.',
+    date: '2025-01-08',
+    status: 'En Comisión',
+    metrics: {
+      totalVotes: 850,
+      approvalRate: 45,
+      disapprovalRate: 50,
+      influenceScore: 92,
+    },
+  },
+  {
+    id: 'PL-003',
+    title: 'Reforma del Sistema de Pensiones y Jubilación Anticipada',
+    shortTitle: 'Reforma Pensiones',
+    summary: 'Permite el retiro del 100% de fondos para vivienda y reduce la edad de jubilación a 60 años.',
+    date: '2024-12-15',
+    status: 'Aprobado',
+    metrics: {
+      totalVotes: 3500,
+      approvalRate: 88,
+      disapprovalRate: 10,
+      influenceScore: 70,
+    },
+  },
+  {
+    id: 'PL-004',
+    title: 'Ley de Fomento al Empleo Juvenil Digital',
+    shortTitle: 'Empleo Digital',
+    summary: 'Incentivos tributarios para empresas que contraten jóvenes programadores sin experiencia previa.',
+    date: '2025-01-05',
+    status: 'En Debate',
+    metrics: {
+      totalVotes: 500,
+      approvalRate: 90,
+      disapprovalRate: 5,
+      influenceScore: 60,
+    },
+  },
+  {
+    id: 'PL-005',
+    title: 'Ley de Protección de Cabeceras de Cuenca',
+    shortTitle: 'Ley de Aguas',
+    summary: 'Declara intangibles las zonas de producción hídrica por encima de los 3500 msnm.',
+    date: '2024-11-20',
+    status: 'Rechazado',
+    metrics: {
+      totalVotes: 1200,
+      approvalRate: 70,
+      disapprovalRate: 25,
+      influenceScore: 78,
+    },
+  },
+];
+
+// Generate Mock Votes
+const REGIONS = ['Lima', 'Arequipa', 'Cusco', 'Piura', 'La Libertad', 'Loreto'];
+const OCCUPATIONS = ['Estudiante', 'Trabajador', 'Desempleado', 'Jubilado', 'Empresario'];
+const GENDERS: ('M' | 'F' | 'Other')[] = ['M', 'F', 'Other'];
+
+export const VOTES: Vote[] = Array.from({ length: 50 }).map((_, i) => ({
+  id: `v-${i}`,
+  billId: BILLS[i % 5].id,
+  userId: `user-${i}`,
+  demographics: {
+    age: Math.floor(Math.random() * (70 - 18) + 18),
+    region: REGIONS[Math.floor(Math.random() * REGIONS.length)],
+    gender: GENDERS[Math.floor(Math.random() * GENDERS.length)],
+    occupation: OCCUPATIONS[Math.floor(Math.random() * OCCUPATIONS.length)],
+  },
+  voteType: Math.random() > 0.4 ? 'approve' : 'disapprove',
+  timestamp: new Date().toISOString(),
+}));
+
+export const COMMENTS: Comment[] = [
+  {
+    id: 'c-1',
+    billId: 'PL-001',
+    userName: 'Juan Perez',
+    userRole: 'Ciudadano',
+    content: 'Es urgente renovar el transporte, pero me preocupa el costo del pasaje.',
+    sentiment: 'neutral',
+    likes: 12,
+    timestamp: '2025-01-11T10:00:00Z',
+  },
+  {
+    id: 'c-2',
+    billId: 'PL-001',
+    userName: 'Maria Lopez',
+    userRole: 'Ingeniera Civil',
+    content: 'Excelente iniciativa, reducirá la contaminación significativamente en Lima.',
+    sentiment: 'positive',
+    likes: 45,
+    timestamp: '2025-01-11T11:30:00Z',
+  },
+  {
+    id: 'c-3',
+    billId: 'PL-002',
+    userName: 'Carlos Ruiz',
+    userRole: 'Abogado',
+    content: 'Esto atenta contra la privacidad de los ciudadanos. No podemos permitir vigilancia masiva.',
+    sentiment: 'negative',
+    likes: 89,
+    timestamp: '2025-01-10T15:20:00Z',
+  },
+  {
+    id: 'c-4',
+    billId: 'PL-004',
+    userName: 'Ana Torres',
+    userRole: 'Estudiante',
+    content: 'Por fin una oportunidad real para los que recién egresamos.',
+    sentiment: 'positive',
+    likes: 120,
+    timestamp: '2025-01-11T09:00:00Z',
+  },
+  {
+    id: 'c-5',
+    billId: 'PL-003',
+    userName: 'Pedro Castillo',
+    userRole: 'Economista',
+    content: 'Retirar fondos ahora va a generar inflación. Es una medida populista.',
+    sentiment: 'negative',
+    likes: 34,
+    timestamp: '2025-01-10T18:00:00Z',
+  },
+  {
+    id: 'c-6',
+    billId: 'PL-002',
+    userName: 'Luisa Mendoza',
+    userRole: 'Madre de Familia',
+    content: 'Si sirve para atrapar ladrones, estoy de acuerdo. La inseguridad no da para más.',
+    sentiment: 'positive',
+    likes: 56,
+    timestamp: '2025-01-10T14:00:00Z',
+  },
+  {
+    id: 'c-7',
+    billId: 'PL-001',
+    userName: 'Jorge Aliaga',
+    userRole: 'Transportista',
+    content: '¿Y qué va a pasar con nuestras unidades actuales? No hay claridad en el chatarreo.',
+    sentiment: 'negative',
+    likes: 22,
+    timestamp: '2025-01-11T12:00:00Z',
+  },
+  {
+    id: 'c-8',
+    billId: 'PL-002',
+    userName: 'TechWatcher',
+    userRole: 'Analista',
+    content: 'La tecnología debe regularse, pero no prohibirse. Falta debate técnico.',
+    sentiment: 'neutral',
+    likes: 5,
+    timestamp: '2025-01-09T20:00:00Z',
+  },
+  {
+    id: 'c-9',
+    billId: 'PL-005',
+    userName: 'GreenPeace Peru',
+    userRole: 'ONG',
+    content: 'El agua es vida. Proteger las cabeceras es vital para el futuro de la agricultura.',
+    sentiment: 'positive',
+    likes: 200,
+    timestamp: '2025-01-08T10:00:00Z',
+  },
+  {
+    id: 'c-10',
+    billId: 'PL-003',
+    userName: 'Jubilado2024',
+    userRole: 'Pensionista',
+    content: 'Necesitamos el dinero hoy, no cuando estemos muertos.',
+    sentiment: 'positive',
+    likes: 78,
+    timestamp: '2025-01-11T13:00:00Z',
+  },
+];
+
+export const DRAFTS: Draft[] = [
+  {
+    id: 'dr-001',
+    title: 'Proyecto de Ley de Ciberseguridad Nacional',
+    status: 'Generado IA',
+    lastModified: '2025-01-11',
+    content: {
+      exposure: 'La creciente digitalización del Estado peruano expone vulnerabilidades críticas...',
+      legalBasis: 'Constitución Política del Perú, Artículo 2 (Derecho al secreto de las comunicaciones)...',
+      text: 'Artículo 1. Objeto de la Ley. La presente ley tiene por objeto establecer el marco normativo para...',
+    },
+  },
+  {
+    id: 'dr-002',
+    title: 'Modificación a la Ley Universitaria',
+    status: 'En Revisión',
+    lastModified: '2025-01-10',
+    content: {
+      exposure: 'Es necesario adaptar la currícula universitaria a las demandas del mercado global...',
+      legalBasis: 'Ley Universitaria 30220...',
+      text: 'Artículo 1. Modifíquese el artículo 45 de la Ley Universitaria para incluir...',
+    },
+  },
+];
